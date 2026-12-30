@@ -10,12 +10,34 @@ import { once } from "node:events";
 import { WebSocketServer } from "ws";
 import { chromium } from "playwright-core";
 import { nativeSkills } from "../backend/native-skills.js";
+import { createSkillCatalog } from "../frontend/src/features/skills/catalog.js";
 
 function temp(t) {
   const dir = fs.realpathSync(fs.mkdtempSync("/tmp/parallel-native-"));
   t.after(() => fs.rmSync(dir, { recursive: true, force: true }));
   return dir;
 }
+
+test("only mock workspaces start with writing templates", () => {
+  function skills(mockMode, saved = null) {
+    return createSkillCatalog({
+      mockMode,
+      preferences: { get: () => saved },
+      signal: new AbortController().signal,
+    }).loadSkills();
+  }
+  assert.deepEqual(skills(false), []);
+  assert.deepEqual(
+    skills(true).map((s) => s.id),
+    ["article", "science", "polish"],
+  );
+  assert.deepEqual(skills(true, []), []);
+  const saved = [
+    { id: "article", name: "Notes", body: "Edit", sessions: ["one"] },
+  ];
+  assert.deepEqual(skills(false, saved), saved);
+});
+
 test("personal skills share one editor, project policy and archive regardless of creator", async (t) => {
   const home = temp(t);
   const otherDir = path.join(home, "other", "資料");
@@ -550,6 +572,23 @@ test("browser to app-server dispatch uses native items for assigned skills, neve
   );
   assert.equal(await page.locator("#deleteSkill").isVisible(), false);
   assert.equal(await page.locator("#skillTargets").count(), 0);
+  assert.equal(
+    await page
+      .locator("#skillList button", { hasText: /文章撰寫|科普解說|文字潤飾/ })
+      .count(),
+    0,
+  );
+
+  // Older workspaces can still have local templates awaiting their first save.
+  await preferencesAt(base, {
+    skills: [
+      { id: "article", name: "文章撰寫", body: "撰寫文章", sessions: [] },
+      { id: "science", name: "科普解說", body: "說明科學", sessions: [] },
+    ],
+  });
+  await page.reload();
+  await page.locator("#library [data-action=open]").first().click();
+  await page.locator("#skillNav").click();
   const save = page.locator("#skillForm [type=submit]");
   await page
     .locator("#skillList button")

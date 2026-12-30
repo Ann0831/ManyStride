@@ -49,6 +49,7 @@ export function createSkillCatalog({
   function localSkills() {
     const saved = savedSkills();
     if (saved !== null) return structuredClone(saved);
+    if (!mockMode) return [];
     return [
       [
         "article",

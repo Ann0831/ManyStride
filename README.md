@@ -107,6 +107,8 @@ Shared mode checks conversations loaded by the same desktop service, including p
 
 Open **Skills** in the sidebar to browse the skills returned by `skills/list`. Use **Sync Codex** to refresh the list, or filter by name, source, and scope. Personal skills created in ManyStride and Codex use the same controls.
 
+Only mock workspaces start with sample writing templates. Your saved skills and assignments stay in place.
+
 ### Scope and assignment
 
 - **All projects** makes a skill available wherever Codex can discover and enable it.

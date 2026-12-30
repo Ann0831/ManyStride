@@ -118,7 +118,7 @@ ManyStride 會自動建立 `~/.manystride/state/workspace.json`，Windows 的位
 - **Codex 內建與外掛**　可以直接編輯 Codex 清單中位於 `$CODEX_HOME/skills/.system/` 和 `$CODEX_HOME/plugins/cache/` 的可寫入 `SKILL.md`。儲存前會備份原檔。更新 Codex 或外掛時，這些變更可能被覆蓋。連結、唯讀檔案及未確認來源的檔案仍受保護。
 - **版本紀錄**　每次由 ManyStride 修改指示前，會把上一版保存在本機 `$CODEX_HOME/manystride-history/`。選擇舊版並按「還原為草稿」，檢查後按「儲存 Skill」才會寫回。版本不包含腳本、附件或 Session 指派。若原檔在編輯期間改變，請先保留未儲存的文字再重新同步。
 
-可修改「文章撰寫」「科普解說」「文字潤飾」三個範本，或新增自己的 Skill，填寫名稱和指示。這些範本和透過 ManyStride 建立的 Skill 都歸在「個人」（Personal）。選擇可用範圍，再按「儲存 Skill」。預設不指派給任何對話。
+只有模擬模式會預先提供寫作範本。正式模式會保留已儲存的 Skills 和指派。要建立自己的 Skill，請按「新增 Skill」，填寫名稱和指示，選擇可用範圍，再按「儲存 Skill」。新增的 Skill 歸在「個人」（Personal），預設不指派給任何對話。
 
 清單和編輯頁會顯示「最後更新」。原生 Skill 取指示檔、觸發設定與 ManyStride 可用範圍設定中最近的本機修改時間。缺少時間紀錄時顯示「—」。若按鈕顯示「儲存至這台電腦」，代表範本只會保存在本機。等任務結束後重啟新版 ManyStride 後台，重新整理並按「儲存 Skill」即可寫入 Codex。
 
