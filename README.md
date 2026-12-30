@@ -6,9 +6,9 @@ Run Codex tasks across multiple projects in parallel from one local browser work
 
 **[Quick start](#quick-start) · [macOS setup](macos/README.md) · [Windows setup](windows/README.md) · [Development](#development)**
 
-**[▶ Watch the full demo with sound (1:06)](#full-demo)**
+**Demo (1:06)** · Turn on sound to hear the alerts for pending requests and completed tasks.
 
-[![11.7-second preview of eight active projects, approvals, live progress, task completion notifications, and project-specific skills](docs/media/manystride-preview.gif)](#full-demo)
+https://github.com/user-attachments/assets/82e504e8-9f70-4dec-8e79-bfd7fbc99794
 
 ## Quick start
 
@@ -34,14 +34,6 @@ The first launch needs an internet connection. The launcher reuses a compatible 
 The launcher opens the workspace in your browser. If it doesn't open, use **the URL printed in the terminal**. ManyStride tries your preferred port (default `4387`), then the ports in `fallbackPorts` (default `[4390, 4391, 4392]`). If all are busy, the operating system picks a free port. ManyStride skips both mock ports and keeps your settings unchanged.
 
 See [desktop sharing](#desktop-sharing) before working on the same conversation in both apps. Press **Ctrl+C** in the terminal to stop the web server.
-
-## Full Demo
-
-Turn on sound to hear the difference between a pending request and a completed task.
-
-https://github.com/user-attachments/assets/82e504e8-9f70-4dec-8e79-bfd7fbc99794
-
-[Watch the silent version (GIF, 47.9 MB)](docs/media/parallel-demo.gif?raw=true)
 
 ## Working with projects
 

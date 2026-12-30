@@ -123,7 +123,12 @@ test("changing just brand.json updates the launchers and guides, including a sec
   assert.ok(mockGuide.includes("研究 Studio Plus-Mock-macOS.command"));
   assert.ok(mockGuide.includes("研究 Studio Plus-Mock-Windows.cmd"));
   assert.ok(readme.includes("%LOCALAPPDATA%\\ManyStride"));
-  assert.ok(readme.includes("docs/media/parallel-demo.gif"));
+  const demo = /^https:\/\/github\.com\/user-attachments\/assets\/[\da-f-]+$/gm;
+  const original = fs.readFileSync(join(root, "README.md"), "utf8").match(demo);
+  assert.equal(original?.length, 1);
+  assert.deepEqual(readme.match(demo), original);
+  const zhReadme = fs.readFileSync(join(dir, "README.zh-TW.md"), "utf8");
+  assert.deepEqual(zhReadme.match(demo), original);
   assert.ok(
     readme.includes(
       "https://github.com/Ann0831/ManyStride/archive/refs/heads/main.zip",
