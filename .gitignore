@@ -11,6 +11,7 @@ node_modules/
 *.pdf
 *.zip
 *.mp4
+!/docs/media/manystride-demo.mp4
 *.mov
 *.webm
 *.png

@@ -2,15 +2,13 @@
 
 [English](README.md) · **繁體中文**
 
-ManyStride 讓你在瀏覽器裡平行管理多個 Codex 對話。從專案卡片查看進度，進入對話追加指令，或在同一個工作區處理不同專案的批准請求。
+ManyStride 讓你在本機瀏覽器裡同時執行多個專案的 Codex 任務。你可以並排查看對話進度、集中處理批准請求，還能為各專案指派 Skills。
 
-## 示範影片
+**[快速開始](#快速開始)　·　[Mac 使用指南](macos/README.zh-TW.md)　·　[Windows 使用指南](windows/README.zh-TW.md)　·　[完整操作手冊](docs/parallel-features.zh-TW.md)**
 
-*影片載入可能需要一點時間，載入後會自動播放。*
+**[▶ 觀看有聲完整示範（1 分 06 秒）](#完整示範)**
 
-![ManyStride 示範如何同時管理八個專案、集中處理批准請求、追蹤即時進度與指派專案 Skills](docs/media/parallel-demo.gif)
-
-**[Mac 使用指南](macos/README.zh-TW.md)　·　[Windows 使用指南](windows/README.zh-TW.md)　·　[完整操作手冊](docs/parallel-features.zh-TW.md)**
+[![11.7 秒精華示範，包含八個專案同時執行、集中批准、即時進度、工作完成通知與專案 Skills 指派](docs/media/manystride-preview.gif)](#完整示範)
 
 ## 快速開始
 
@@ -34,6 +32,14 @@ ManyStride 讓你在瀏覽器裡平行管理多個 Codex 對話。從專案卡�
 使用期間請保留終端機視窗。要停止網頁服務，在啟動視窗按 **Ctrl+C**。
 
 需要自訂連接埠或程式位置時，請參考 [macOS 設定檔](macos/README.zh-TW.md#macos-安裝位置與連接埠)或 [Windows 設定檔](windows/README.zh-TW.md#環境與還原)。
+
+## 完整示範
+
+開啟聲音，聽聽待處理請求與工作完成時的提示音有什麼不同。
+
+<video controls playsinline preload="none" width="960" src="docs/media/manystride-demo.mp4"></video>
+
+[觀看無聲版（GIF，47.9 MB）](docs/media/parallel-demo.gif?raw=true)
 
 ## 共用桌面服務
 

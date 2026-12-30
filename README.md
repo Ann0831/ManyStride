@@ -2,15 +2,13 @@
 
 **English** · [繁體中文](README.zh-TW.md)
 
-Manage multiple Codex projects from one local browser workspace. Start a task in one project, switch to another, and see which conversations are running, waiting for approval, or finished. Open any project card to pick up a conversation where you left off.
+Run Codex tasks across multiple projects in parallel from one local browser workspace. Watch conversations side by side, handle approvals in one place, and assign skills to each project.
 
-## Demo Video
+**[Quick start](#quick-start) · [macOS setup](macos/README.md) · [Windows setup](windows/README.md) · [Development](#development)**
 
-*The demo may take a moment to load. It plays automatically.*
+**[▶ Watch the full demo with sound (1:06)](#full-demo)**
 
-![ManyStride demo showing eight projects running at once, approvals, live progress, and project-specific skills](docs/media/parallel-demo.gif)
-
-**[macOS setup](macos/README.md) · [Windows setup](windows/README.md) · [Development](#development)**
+[![11.7-second preview of eight active projects, approvals, live progress, task completion notifications, and project-specific skills](docs/media/manystride-preview.gif)](#full-demo)
 
 ## Quick start
 
@@ -36,6 +34,14 @@ The first launch needs an internet connection. The launcher reuses a compatible 
 The launcher opens the workspace in your browser. If it doesn't open, use **the URL printed in the terminal**. ManyStride tries your preferred port (default `4387`), then the ports in `fallbackPorts` (default `[4390, 4391, 4392]`). If all are busy, the operating system picks a free port. ManyStride skips both mock ports and keeps your settings unchanged.
 
 See [desktop sharing](#desktop-sharing) before working on the same conversation in both apps. Press **Ctrl+C** in the terminal to stop the web server.
+
+## Full Demo
+
+Turn on sound to hear the difference between a pending request and a completed task.
+
+<video controls playsinline preload="none" width="960" src="docs/media/manystride-demo.mp4"></video>
+
+[Watch the silent version (GIF, 47.9 MB)](docs/media/parallel-demo.gif?raw=true)
 
 ## Working with projects
 
