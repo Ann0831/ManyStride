@@ -1,0 +1,509 @@
+<!doctype html>
+<html lang="en" data-manystride-workspace data-parallel-workspace>
+  <meta charset="utf-8" /><meta
+    name="viewport"
+    content="width=device-width,initial-scale=1"
+  /><title>__APP_NAME__ · Workspace</title>
+  <link
+    rel="icon"
+    type="image/svg+xml"
+    sizes="any"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='10' fill='%236355e9'/%3E%3Cpath d='M7 22L13 10M13 22L19 10M19 22L25 10' stroke='white' stroke-width='3.2' stroke-linecap='round'/%3E%3C/svg%3E"
+  />
+  <script type="module" src="/src/bootstrap.js"></script>
+  <body>
+    <aside>
+      <button
+        type="button"
+        class="brand"
+        data-action="home"
+        data-i18n-title="返回工作區"
+        title="Back to workspace"
+      >
+        <svg viewBox="0 0 32 32" width="32" aria-hidden="true">
+          <rect width="32" height="32" rx="10" fill="#6355e9" />
+          <path
+            d="M7 22L13 10M13 22L19 10M19 22L25 10"
+            stroke="white"
+            stroke-width="3.2"
+            stroke-linecap="round"
+          />
+        </svg>
+        <span>__APP_NAME__</span>
+      </button>
+      <button id="home" data-action="home">
+        <i data-i="grid"></i><span data-i18n="我的工作區">My workspace</span
+        ><b id="count"></b>
+      </button>
+      <button data-action="inbox">
+        <i data-i="bell"></i><span data-i18n="待處理請求">Pending requests</span
+        ><b id="badge"></b>
+      </button>
+      <button id="skillNav" data-action="manageSkills">
+        <i data-i="pen"></i><span data-i18n="Skills">Skills</span>
+      </button>
+      <hr />
+      <div class="label">
+        <span data-i18n="專案與對話">Projects and chats</span
+        ><button
+          data-i18n-title="重新整理"
+          title="Refresh"
+          data-action="reload"
+        >
+          <i data-i="reload"></i>
+        </button>
+      </div>
+      <label class="search"
+        ><i data-i="search"></i
+        ><input
+          type="search"
+          data-i18n-placeholder="搜尋對話或專案"
+          placeholder="Search chats or projects"
+          id="query"
+        /><kbd>⌘ K</kbd></label
+      >
+      <div id="library">Loading…</div>
+      <details
+        class="quota"
+        data-i18n-aria-label="Codex 剩餘額度"
+        aria-label="Remaining Codex usage"
+      >
+        <summary aria-controls="quota">
+          <i data-i="right" aria-hidden="true"></i>
+          <span data-i18n="剩餘額度">Usage remaining</span>
+        </summary>
+        <button
+          id="refreshQuota"
+          data-action="quota"
+          data-i18n-title="更新剩餘額度"
+          title="Refresh usage"
+          data-i18n-aria-label="更新剩餘額度"
+          aria-label="Refresh usage"
+        >
+          <i data-i="reload"></i>
+        </button>
+        <div id="quota" aria-live="polite">Loading…</div>
+      </details>
+      <button id="noticeNav" data-action="openNotices" aria-haspopup="dialog">
+        <i data-i="inbox"></i><span data-i18n="通知">Notifications</span>
+        <b id="noticeBadge" hidden role="img" data-i18n-aria-label="未讀通知" aria-label="Unread notification">!</b>
+      </button>
+      <button id="settingsNav" data-action="settings" aria-controls="settingsPage">
+        <i data-i="settings"></i><span data-i18n="設定">Settings</span>
+      </button>
+      <footer>
+        <span id="connection">Connecting…</span
+        ><button data-i18n-title="使用說明" title="Help" data-action="help">
+          <i data-i="help"></i>
+        </button>
+      </footer>
+    </aside>
+    <main>
+      <header>
+        <button
+          data-action="sidebar"
+          data-i18n-title="切換側欄"
+          title="Toggle sidebar"
+        >
+          <i data-i="side"></i>
+        </button>
+        <div id="crumb"></div>
+        <div id="tools"></div>
+        <button
+          class="primary"
+          data-action="new"
+          data-i18n-aria-label="新增對話"
+          aria-label="New chat"
+        >
+          <i data-i="plus"></i><span data-i18n="新增對話">New chat</span>
+        </button>
+      </header>
+      <div id="desktopNotice" role="status" hidden></div>
+      <div id="view"></div>
+      <section id="settingsPage" aria-labelledby="settingsHeading" hidden>
+        <div class="preferences">
+          <h1 id="settingsHeading" tabindex="-1" data-i18n="設定">設定</h1>
+          <p data-i18n="變更會立即生效，並儲存在這台電腦。"></p>
+          <h2 data-i18n="一般設定"></h2>
+          <div class="preferenceGroup">
+            <label class="preferenceRow" for="language">
+              <i data-i="globe"></i>
+              <span>
+                <strong data-i18n="語言"></strong>
+                <small data-i18n="變更介面語言，保留原本的對話內容。"></small>
+              </span>
+              <select id="language" data-i18n-aria-label="語言" aria-label="語言">
+                <option value="auto" data-i18n="跟隨瀏覽器">跟隨瀏覽器</option>
+                <option value="zh-Hant" lang="zh-Hant">繁體中文</option>
+                <option value="zh-Hans" lang="zh-Hans">简体中文</option>
+                <option value="en" lang="en" selected>English</option>
+                <option value="ja" lang="ja">日本語</option>
+                <option value="ko" lang="ko">한국어</option>
+                <option value="es" lang="es">Español</option>
+                <option value="fr" lang="fr">Français</option>
+                <option value="de" lang="de">Deutsch</option>
+                <option value="pt-BR" lang="pt-BR">Português (Brasil)</option>
+              </select>
+            </label>
+            <div class="preferenceRow">
+              <i data-i="type"></i>
+              <span>
+                <label for="fontScale"><strong data-i18n="字體大小"></strong></label>
+                <small id="fontScaleHint" data-i18n="調整整個介面的文字大小。"></small>
+              </span>
+              <div class="fontScaleControls">
+                <input id="fontScale" type="range" min="80" max="150" step="5" value="100"
+                  aria-describedby="fontScaleHint">
+                <output for="fontScale" id="fontScaleValue">100%</output>
+                <button type="button" data-action="resetFontScale"
+                  data-i18n-title="還原預設大小" data-i18n-aria-label="還原預設大小">
+                  <i data-i="reload"></i>
+                </button>
+              </div>
+            </div>
+          </div>
+          <h2 data-i18n="通知"></h2>
+          <div class="preferenceGroup">
+            <div class="preferenceRow">
+              <i data-i="bell"></i>
+              <span>
+                <strong id="desktopLabel" data-i18n="桌面通知"></strong>
+                <small data-i18n="切換到其他視窗時，接收待處理請求和持續模式提醒。"></small>
+              </span>
+              <button role="switch" aria-checked="false" aria-labelledby="desktopLabel"
+                data-action="notifications" id="settingsDesktop"></button>
+            </div>
+            <div class="preferenceRow">
+              <i data-i="sound"></i>
+              <span>
+                <strong id="audioLabel" data-i18n="提示音"></strong>
+                <small data-i18n="需要批准或回覆時，以及工作完成時，會播放不同的提示音。"></small>
+              </span>
+              <div class="soundSettings">
+                <button data-action="previewSound" data-i18n="試聽"></button>
+                <button role="switch" aria-checked="false" aria-labelledby="audioLabel"
+                  data-action="requestSound" id="settingsSound"></button>
+              </div>
+            </div>
+          </div>
+          <p class="hint" role="status" id="settingsSoundHint" hidden
+            data-i18n="提示音未能播放，請按「試聽」並確認網站允許播放聲音。"></p>
+        </div>
+      </section>
+    </main>
+    <template id="skillPage">
+      <div class="skillPage">
+        <div class="skillHeading">
+          <button id="toggleSkillList" aria-controls="skillLibrary" aria-expanded="true" data-i18n-title="切換 Skill 清單" data-i18n-aria-label="切換 Skill 清單"><i data-i="side"></i></button>
+          <h1 data-i18n="Skills">Skills</h1>
+          <span id="skillTotal"></span>
+          <button id="syncSkills" data-i18n-title="同步 Codex" data-i18n-aria-label="同步 Codex">
+            <i data-i="reload"></i><span data-i18n="同步 Codex"></span>
+          </button>
+          <button class="primary" id="addSkill">
+            <i data-i="plus"></i><span data-i18n="新增 Skill">新增 Skill</span>
+          </button>
+          <button id="closeSkills" data-i18n-aria-label="關閉"><i data-i="x"></i></button>
+        </div>
+        <div class="skillNotice"><span class="hint" data-i18n="可用範圍適用於 {appName}。"></span><small id="syncStatus" aria-live="polite"></small></div>
+        <div class="skillLibrary" id="skillLibrary">
+          <label class="search"><i data-i="search"></i><input id="findSkill" type="search" data-i18n-placeholder="搜尋 Skill" data-i18n-aria-label="搜尋 Skill" /></label>
+          <select class="field" id="scopeFilter" data-i18n-aria-label="依可用範圍篩選">
+            <option value="" data-i18n="所有範圍"></option>
+            <option value="all" data-i18n="全部專案"></option>
+            <option value="selected" data-i18n="限特定專案"></option>
+          </select>
+          <select class="field" id="skillSource" data-i18n-aria-label="全部來源"></select>
+          <p id="noSkillResults" class="hint" data-i18n="沒有符合的 Skill" hidden></p>
+          <nav id="skillList" data-i18n-aria-label="Skills" aria-label="Skills"></nav>
+        </div>
+        <form id="skillForm">
+          <div class="skillPanels">
+            <div class="skillFields">
+              <h2 id="skillTitle" hidden></h2>
+              <div id="skillDetails">
+                <label><strong data-i18n="Skill 名稱"></strong>
+                  <input class="field" name="skillName" required maxlength="80" data-i18n-placeholder="例如：檢查實驗數據" />
+                </label>
+                <label><strong data-i18n="何時使用（選填）"></strong>
+                  <input class="field" name="description" maxlength="1024" data-i18n-placeholder="例如：檢查實驗數據是否有缺漏或異常時" />
+                </label>
+              </div>
+              <small id="skillOrigin"></small>
+              <div id="skillUpdated"></div>
+              <div class="skillTools">
+                <div id="skillVersions" hidden>
+                  <label><span data-i18n="版本紀錄"></span> <select id="versionSelect"></select></label>
+                  <button type="button" id="restoreSkill" data-i18n="還原為草稿" disabled></button>
+                </div>
+                <small id="skillHelp"></small>
+              </div>
+              <label><strong id="skillBodyLabel"></strong>
+                <textarea class="field" name="instructions" required rows="8" data-i18n-placeholder="描述任務目標、執行步驟和預期結果。"></textarea>
+              </label>
+            </div>
+            <section class="skillAvailability">
+              <div id="scopeControls" hidden>
+                <fieldset id="skillScope" aria-describedby="scopeHint">
+                  <legend data-i18n="可用範圍"></legend>
+                  <div>
+                    <label>
+                      <input type="radio" name="scopeMode" value="all" checked />
+                      <span data-i18n="適用所有專案"></span>
+                    </label>
+                    <label>
+                      <input type="radio" name="scopeMode" value="selected" aria-controls="projectPicker" />
+                      <span data-i18n="只適用特定專案"></span>
+                    </label>
+                  </div>
+                </fieldset>
+                <label class="skillSelected" id="implicitRow">
+                  <input type="checkbox" id="skillImplicit" name="implicit" />
+                  <span data-i18n="允許 Codex 自動觸發"></span>
+                </label>
+                <div id="skillDescriptionOption">
+                  <label class="skillSelected">
+                    <input type="checkbox" id="skillIncludeDescription" name="includeDescription" aria-describedby="skillDescriptionHint" />
+                    <span data-i18n="將描述納入觸發判斷"></span>
+                  </label>
+                  <small id="skillDescriptionHint"></small>
+                </div>
+                <small id="scopeHint"></small>
+                <div id="projectPicker" hidden>
+                  <div class="bar">
+                    <strong id="projectListLabel" data-i18n="適用清單"></strong>
+                    <button id="addSkillProject" type="button" aria-expanded="false" aria-controls="projectChooser" data-i18n-aria-label="加入專案" data-i18n-title="加入專案"><i data-i="plus"></i></button>
+                  </div>
+                  <div id="projectChooser" hidden>
+                    <input type="search" class="field" id="skillProjectSearch" data-i18n-aria-label="搜尋專案" data-i18n-placeholder="搜尋專案" />
+                    <div id="projectChoices"></div>
+                  </div>
+                  <div id="skillProjects" role="group" aria-labelledby="projectListLabel" aria-live="polite"></div>
+                </div>
+              </div>
+            </section>
+          </div>
+          <div class="skillFooter">
+            <small id="skillError" role="alert" hidden></small>
+            <button type="button" id="deleteSkill" data-i18n="刪除 Skill"></button>
+            <small role="status"></small>
+            <button type="submit" class="primary">
+              <i data-i="check"></i><span data-i18n="儲存 Skill"></span>
+            </button>
+          </div>
+        </form>
+      </div>
+    </template>
+    <template id="empty">
+      <section class="empty">
+        <svg
+          width="218"
+          height="120"
+          viewBox="0 0 218 120"
+          fill="none"
+          aria-hidden="true"
+        >
+          <defs>
+            <pattern
+              id="dots"
+              width="10"
+              height="10"
+              patternUnits="userSpaceOnUse"
+            >
+              <circle cx="5" cy="5" r="1" fill="#b2acee" />
+            </pattern>
+            <linearGradient id="wash" x2="0" y2="1">
+              <stop stop-color="#fff" />
+              <stop offset="1" stop-color="#efedff" />
+            </linearGradient>
+          </defs>
+          <rect
+            x="4"
+            y="4"
+            width="210"
+            height="110"
+            rx="55"
+            fill="url(#dots)"
+            opacity=".55"
+          />
+          <g transform="rotate(-12 90 60)">
+            <rect
+              x="40"
+              y="23"
+              width="104"
+              height="70"
+              rx="11"
+              fill="#e1ddff"
+              stroke="#aba2ff"
+            />
+            <path
+              d="M53 39h40M53 51h60"
+              stroke="#b1a9ff"
+              stroke-width="5"
+              stroke-linecap="round"
+            />
+          </g>
+          <g transform="rotate(6 125 58)">
+            <rect
+              x="71"
+              y="24"
+              width="107"
+              height="73"
+              rx="11"
+              fill="#d9d4ff"
+            />
+            <rect
+              x="71"
+              y="20"
+              width="107"
+              height="73"
+              rx="11"
+              fill="url(#wash)"
+              stroke="#887cf3"
+              stroke-width="1.5"
+            />
+            <path d="M72 39h105" stroke="#c8c2ff" />
+            <circle cx="83" cy="30" r="2" fill="#7866ff" />
+            <circle cx="90" cy="30" r="2" fill="#bcb4ff" />
+            <rect x="85" y="51" width="24" height="24" rx="7" fill="#6957ed" />
+            <path
+              d="m91 60 4 3-4 3m6 0h5"
+              stroke="white"
+              stroke-width="1.8"
+              stroke-linecap="round"
+            />
+            <path
+              d="M119 58h40m-40 10h27"
+              stroke="#c2baff"
+              stroke-width="5"
+              stroke-linecap="round"
+            />
+          </g>
+          <path
+            d="m149 76 28 12-12 4 9 12-6 4-9-13-7 10Z"
+            fill="#6551e7"
+            stroke="white"
+            stroke-linejoin="round"
+            stroke-width="2"
+          />
+          <path
+            d="M33 16v14m-7-7h14m151 29v10m-5-5h10"
+            stroke="#887cf3"
+            stroke-width="2"
+            stroke-linecap="round"
+          />
+        </svg>
+        <h2 data-i18n="把專案加入工作區">把專案加入工作區</h2>
+        <p data-i18n="每個專案一張卡片，點開即可查看所有對話。">
+          每個專案一張卡片，點開即可查看所有對話。
+        </p>
+        <button class="primary" data-action="choose">
+          <i data-i="plus"></i><span data-i18n="選擇專案">選擇專案</span>
+        </button>
+      </section>
+      <div class="sectionTitle">
+        <strong data-i18n="最近的專案">最近的專案</strong
+        ><button data-action="choose">
+          <span data-i18n="查看全部">查看全部</span> <i data-i="right"></i>
+        </button>
+      </div>
+      <div id="recent"></div>
+    </template>
+    <dialog>
+      <div class="dialogTitle">
+        <strong id="title"></strong
+        ><button data-action="close" data-i18n-title="關閉" title="關閉">
+          <i data-i="x"></i>
+        </button>
+      </div>
+      <div id="body"></div>
+    </dialog>
+    <dialog id="approvalDialog" aria-labelledby="approvalTitle">
+      <div class="dialogTitle">
+        <strong id="approvalTitle" tabindex="-1" autofocus>待處理請求</strong>
+        <button
+          data-action="closeApprovals"
+          data-i18n-aria-label="稍後處理"
+          aria-label="稍後處理"
+          data-i18n-title="稍後處理"
+          title="稍後處理"
+        >
+          <i data-i="x"></i>
+        </button>
+      </div>
+      <div id="approvalError" role="alert"></div>
+      <div id="requestList"></div>
+      <p class="hint" id="emptyInbox" data-i18n="目前沒有待處理的網頁請求。">
+        目前沒有待處理的網頁請求。
+      </p>
+      <div class="notificationSettings">
+        <button data-action="notifications" id="notifications">
+          <i data-i="bell"></i
+          ><span data-i18n="開啟桌面通知">開啟桌面通知</span>
+        </button>
+        <div class="soundSettings">
+          <button
+            id="requestSound"
+            data-action="requestSound"
+            role="switch"
+            aria-checked="false"
+          >
+            <span data-i18n="提示音">提示音</span>
+          </button>
+          <button data-action="previewSound" data-i18n="試聽">試聽</button>
+        </div>
+      </div>
+      <div
+        class="hint"
+        role="status"
+        id="soundHint"
+        hidden
+        data-i18n="提示音未能播放，請按「試聽」並確認網站允許播放聲音。"
+      >
+        提示音未能播放，請按「試聽」並確認網站允許播放聲音。
+      </div>
+    </dialog>
+    <dialog
+      id="imageViewer"
+      data-i18n-aria-label="圖片預覽"
+      aria-label="圖片預覽"
+    >
+      <form method="dialog">
+        <button data-i18n-aria-label="關閉圖片" aria-label="關閉圖片">
+          <i data-i="x"></i>
+        </button>
+      </form>
+      <img data-i18n-alt="放大圖片" alt="放大圖片" />
+    </dialog>
+    <dialog id="videoViewer" aria-labelledby="videoTitle">
+      <div class="dialogTitle">
+        <strong id="videoTitle"></strong>
+        <a download hidden data-i18n="下載 MP4">下載 MP4</a>
+        <form method="dialog">
+          <button data-i18n-aria-label="關閉影片" aria-label="關閉影片">
+            <i data-i="x"></i>
+          </button>
+        </form>
+      </div>
+      <video controls playsinline hidden></video>
+      <div role="status"></div>
+    </dialog>
+    <dialog id="skillDialog" class="ruleBoard" data-i18n-aria-label="Skills" aria-label="Skills"></dialog>
+    <section id="persistentNotice" aria-live="polite" hidden></section>
+    <section id="completionNotice" hidden>
+      <div class="bar">
+        <i data-i="check" aria-hidden="true"></i>
+        <strong data-i18n="工作已完成"></strong>
+        <button type="button" data-action="dismissCompletion" data-i18n-aria-label="關閉">
+          <i data-i="x" aria-hidden="true"></i>
+        </button>
+      </div>
+      <div class="completionList" aria-live="polite" aria-relevant="additions">
+        <div class="completedAgents"></div>
+        <strong class="completedWorkTitle" data-i18n="工作已完成" hidden></strong>
+        <div class="completedWork"></div>
+      </div>
+    </section>
+    <div role="status" id="toast" hidden></div>
+  </body>
+</html>

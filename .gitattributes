@@ -1,0 +1,3 @@
+VERSION text eol=lf
+*.command text eol=lf
+*.cmd -text whitespace=cr-at-eol

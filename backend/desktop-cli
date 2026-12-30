@@ -1,0 +1,25 @@
+#!/bin/zsh
+# Only a long-running stdio app-server should use the shared transport.
+# Desktop's policy preflight and sign-in helpers have their own stdout protocols.
+root=${0:A:h}
+unset CODEX_CLI_PATH
+if [[ -z "$MANYSTRIDE_NODE" || ! -x "$MANYSTRIDE_NODE" ]]; then
+  source "$root/runtime.zsh" || exit 1
+  manystride_node || exit 1
+fi
+cli="$MANYSTRIDE_BUNDLED_CLI"
+if [[ -z "$cli" || ! -x "$cli" ]]; then
+  cli=$("$MANYSTRIDE_NODE" "$root/environment.js") || exit 1
+fi
+server=0
+for arg in "$@"; do
+  case "$arg" in
+    --print-startup-config|--startup-*|--listen|--listen=*|--help|-h|--version|-V)
+      exec "$cli" "$@" ;;
+    app-server) server=1 ;;
+  esac
+done
+if (( server )); then
+  exec "$MANYSTRIDE_NODE" "$root/desktop-host.js" "$cli" "$@"
+fi
+exec "$cli" "$@"
