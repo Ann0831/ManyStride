@@ -39,7 +39,7 @@ See [desktop sharing](#desktop-sharing) before working on the same conversation 
 
 Turn on sound to hear the difference between a pending request and a completed task.
 
-<video controls playsinline preload="none" width="960" src="docs/media/manystride-demo.mp4"></video>
+https://github.com/user-attachments/assets/82e504e8-9f70-4dec-8e79-bfd7fbc99794
 
 [Watch the silent version (GIF, 47.9 MB)](docs/media/parallel-demo.gif?raw=true)
 

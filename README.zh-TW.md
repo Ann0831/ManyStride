@@ -37,7 +37,7 @@ ManyStride 讓你在本機瀏覽器裡同時執行多個專案的 Codex 任務�
 
 開啟聲音，聽聽待處理請求與工作完成時的提示音有什麼不同。
 
-<video controls playsinline preload="none" width="960" src="docs/media/manystride-demo.mp4"></video>
+https://github.com/user-attachments/assets/82e504e8-9f70-4dec-8e79-bfd7fbc99794
 
 [觀看無聲版（GIF，47.9 MB）](docs/media/parallel-demo.gif?raw=true)
 
