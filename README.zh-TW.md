@@ -14,14 +14,21 @@ https://github.com/user-attachments/assets/82e504e8-9f70-4dec-8e79-bfd7fbc99794
 
 已經登入 Codex？只要三步就能開始。
 
-1. **[下載 ZIP](https://github.com/Ann0831/ManyStride/archive/refs/heads/main.zip)**，解壓縮整個資料夾。
-2. **雙擊對應的啟動檔**，使用期間請保持終端機視窗開啟。
+1. **用 Git 複製專案**，或[下載 ZIP](https://github.com/Ann0831/ManyStride/archive/refs/heads/main.zip) 並解壓縮。
+
+   ```bash
+   git clone https://github.com/Ann0831/ManyStride.git
+   ```
+
+2. 在專案資料夾內**雙擊對應的啟動檔**，使用期間請保持終端機視窗開啟。
 3. 瀏覽器自動開啟後，點 **New chat（新增對話）**，選擇專案資料夾，送出第一個任務。
 
 | 作業系統 | 雙擊啟動 |
 | --- | --- |
 | macOS | `ManyStride-macOS.command` |
 | Windows x64 | `ManyStride-Windows.cmd` |
+
+首次啟動時，ManyStride 會自動建立**桌面捷徑**，下次直接雙擊捷徑就能開啟。若沒有看到捷徑，仍可使用專案資料夾裡的啟動檔。
 
 已經有 Codex 對話？點「Choose projects（選擇專案）」將既有專案加入工作區。
 

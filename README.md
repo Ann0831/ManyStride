@@ -14,14 +14,21 @@ https://github.com/user-attachments/assets/82e504e8-9f70-4dec-8e79-bfd7fbc99794
 
 Already signed in to Codex? You're ready to go.
 
-1. **[Download the ZIP](https://github.com/Ann0831/ManyStride/archive/refs/heads/main.zip)** and extract the entire folder.
-2. **Double-click the launcher** for your platform. Keep the terminal window open.
+1. **Clone the repository** or [download the ZIP](https://github.com/Ann0831/ManyStride/archive/refs/heads/main.zip) and extract it.
+
+   ```bash
+   git clone https://github.com/Ann0831/ManyStride.git
+   ```
+
+2. **Double-click the launcher** for your platform in the project folder. Keep the terminal window open.
 3. When your browser opens, click **New chat**, choose a project folder, and send your first task.
 
 | Platform | Double-click |
 | --- | --- |
 | macOS | `ManyStride-macOS.command` |
 | Windows x64 | `ManyStride-Windows.cmd` |
+
+ManyStride creates a **desktop shortcut** on first launch. Next time, double-click it to start ManyStride. If it’s missing, use the launcher in the project folder.
 
 Already have Codex conversations? Click **Choose projects** to add existing projects to your workspace.
 
