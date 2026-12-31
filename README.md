@@ -21,12 +21,13 @@ Already signed in to Codex? You're ready to go.
    ```
 
 2. **Double-click the launcher** for your platform in the project folder. Keep the terminal window open.
-3. When your browser opens, click **New chat**, choose a project folder, and send your first task.
 
-| Platform | Double-click |
-| --- | --- |
-| macOS | `ManyStride-macOS.command` |
-| Windows x64 | `ManyStride-Windows.cmd` |
+   | Platform | Double-click |
+   | --- | --- |
+   | macOS | `ManyStride-macOS.command` |
+   | Windows x64 | `ManyStride-Windows.cmd` |
+
+3. When your browser opens, click **New chat**, choose a project folder, and send your first task.
 
 ManyStride creates a **desktop shortcut** on first launch. Next time, double-click it to start ManyStride. If it’s missing, use the launcher in the project folder.
 
@@ -46,6 +47,6 @@ The first launch needs an internet connection. ManyStride sets up Node.js and in
 - Review approval requests from all projects in one place.
 - Get notified when Codex needs input or finishes a task.
 - Assign different Skills to each project.
-- Continue a conversation in the ChatGPT desktop app when connected to the shared service (experimental).
+- Sync Codex conversations and task progress between ManyStride and the ChatGPT desktop app.
 
 [Development and testing](docs/guide.md#development) · [Report an issue](https://github.com/Ann0831/ManyStride/issues)

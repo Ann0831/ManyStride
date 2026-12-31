@@ -21,12 +21,13 @@ https://github.com/user-attachments/assets/82e504e8-9f70-4dec-8e79-bfd7fbc99794
    ```
 
 2. 在專案資料夾內**雙擊對應的啟動檔**，使用期間請保持終端機視窗開啟。
-3. 瀏覽器自動開啟後，點 **New chat（新增對話）**，選擇專案資料夾，送出第一個任務。
 
-| 作業系統 | 雙擊啟動 |
-| --- | --- |
-| macOS | `ManyStride-macOS.command` |
-| Windows x64 | `ManyStride-Windows.cmd` |
+   | 作業系統 | 雙擊啟動 |
+   | --- | --- |
+   | macOS | `ManyStride-macOS.command` |
+   | Windows x64 | `ManyStride-Windows.cmd` |
+
+3. 瀏覽器自動開啟後，點 **New chat（新增對話）**，選擇專案資料夾，送出第一個任務。
 
 首次啟動時，ManyStride 會自動建立**桌面捷徑**，下次直接雙擊捷徑就能開啟。若沒有看到捷徑，仍可使用專案資料夾裡的啟動檔。
 
@@ -46,6 +47,6 @@ https://github.com/user-attachments/assets/82e504e8-9f70-4dec-8e79-bfd7fbc99794
 - 集中處理各專案的批准請求。
 - 在 Codex 需要你回應或完成任務時收到通知。
 - 為不同專案指派各自的 Skills。
-- 連接共用服務後，可在 ChatGPT 桌面版接續同一段對話（實驗性功能）。
+- 與 ChatGPT 桌面版雙向同步 Codex 對話與任務進度。
 
 [開發與測試](docs/guide.zh-TW.md#開發與測試) · [回報問題](https://github.com/Ann0831/ManyStride/issues)
