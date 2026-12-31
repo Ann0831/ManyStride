@@ -14,6 +14,30 @@ The launcher reuses a compatible Node.js installation or downloads [Node.js 24.2
 
 Keep Terminal open while using ManyStride. If the browser does not open, use the URL printed in Terminal. Launching again reuses the running service. Press **Control+C** in the original terminal to stop the web server.
 
+## Where ManyStride stores files
+
+The launcher installs npm packages in the ManyStride folder you cloned or extracted. It leaves global npm packages and other projects’ dependencies unchanged. The folder must be writable.
+
+| What | Default location |
+| --- | --- |
+| npm packages and built web app | `node_modules/` and `dist/` next to `ManyStride-macOS.command` |
+| Node.js and npm, if downloaded | `~/Library/Application Support/ManyStride/node/` |
+| Desktop shortcut records | `~/Library/Application Support/ManyStride/shortcuts/` |
+| Optional [startup settings](#paths-and-ports) | `~/.manystride/config.json` |
+| Workspace and preferences | `~/.manystride/state/workspace.json` (mock modes use `mock.json` and `research.json`) |
+| Running workspace port | `~/.manystride/run/workspace.json` |
+| Desktop connection socket | `~/.codex-manystride/desktop.sock` |
+| Copies of documents, videos and long messages sent as files | `~/.codex-manystride/attachments/` |
+| [Project-specific Skills](../docs/guide.md#storage-and-editing) | `~/.manystride/project-specific-skills/` with links in each selected project's `.agents/skills/` |
+
+In Finder, press **Command+Shift+G** and paste a folder path. `~` means your home folder.
+
+Codex manages conversation history separately. Its default data folder is `~/.codex/`, unless you set `CODEX_HOME`. With a custom Codex data folder, ManyStride stores project-specific Skills in `$CODEX_HOME/.manystride/project-specific-skills/`. Workspace preferences and attachments still use the locations above.
+
+When you edit or archive Skills, check the Codex data folder for backups (`manystride-history`), scope records (`manystride-scopes`) and archived Skills (`manystride-archive`).
+
+Older installations may still use `Parallel`, `.parallel` or `.codex-parallel` folders.
+
 ## Desktop shortcut
 
 Double-click `ManyStride-macOS.command` in the copy you want to use. The desktop shortcut `ManyStride.command` follows that copy, even if the previous folder still exists. After moving a folder, open the launcher at its new location once. An existing server keeps running until you stop it.
@@ -47,7 +71,7 @@ If setup fails, check your connection and folder permissions. Install [Node.js L
 
 ## Paths and ports
 
-The private runtime lives under `~/Library/Application Support/ManyStride/node/`. It does not change your shell profile. The launcher looks for Node.js on `PATH` and in common Homebrew, official installer, Volta, and nvm locations.
+The launcher looks for Node.js on `PATH` and in common Homebrew, official installer, Volta, and nvm locations. It does not change your shell profile.
 
 No configuration file is required. To change ports or executable paths, create `~/.manystride/config.json` as UTF-8. All copies of ManyStride under your account share this file. ManyStride ignores settings files in project folders. These are the defaults. Include only the fields you want to change.
 
@@ -68,6 +92,6 @@ No configuration file is required. To change ports or executable paths, create `
 - `chatgptApp` accepts a full path such as `"/Users/alex/Apps/ChatGPT.app"`. By default ManyStride checks the system and user Applications folders, then asks macOS for registered locations.
 - `codexCli` selects the executable for standalone mode. By default ManyStride looks for `codex` on `PATH`, then uses the CLI bundled with ChatGPT.
 
-Use absolute paths. Omit a path or set it to `null` for automatic discovery. Finish active tasks, stop the old server, restart ManyStride and open the URL it prints. Changing ports keeps your workspace and preferences. ManyStride saves them under `~/.manystride/state` in `workspace.json`, `mock.json` or `research.json`, depending on the mode. Allow desktop notifications at the new address if needed.
+Use absolute paths. Omit a path or set it to `null` for automatic discovery. Finish active tasks, stop the old server, restart ManyStride and open the URL it prints. Changing ports keeps your workspace and preferences. Allow desktop notifications at the new address if needed.
 
 To override Node.js discovery, set `MANYSTRIDE_NODE` to the absolute path of the executable. Use `CODEX_HOME` to select an existing Codex data directory.

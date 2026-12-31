@@ -16,6 +16,32 @@
 
 可用 Ctrl+K 搜尋。對話、規劃模式、持續模式、Skills、批准、通知與畫面設定見[操作手冊](../docs/parallel-features.zh-TW.md)。
 
+## 套件與本機資料位置
+
+Windows 啟動器會在 `%LOCALAPPDATA%\ManyStride` 安裝 npm 套件並建置前端，不會改動下載的原始碼、全域 npm 套件或其他專案的相依套件。
+
+| 內容 | 預設位置 |
+| --- | --- |
+| npm 套件 | `%LOCALAPPDATA%\ManyStride\runtime\<deps>\node_modules` |
+| 前端建置結果 | `%LOCALAPPDATA%\ManyStride\runtime\<deps>\<build>\dist` |
+| Node.js 與 npm（需要時才下載） | `%LOCALAPPDATA%\ManyStride\node` |
+| 鎖定檔、圖示與上次成功建置的紀錄 | `%LOCALAPPDATA%\ManyStride\cache` |
+| 各模式最近的啟動時間與版本 | `%LOCALAPPDATA%\ManyStride\logs` |
+| 桌面共用連線權杖 | `%LOCALAPPDATA%\ManyStride\private\desktop.json` **請勿分享或提交整個 `private` 目錄及其內容。** |
+| 選用的[啟動設定](#環境與還原) | `%USERPROFILE%\.manystride\config.json` |
+| 工作區與偏好設定 | `%USERPROFILE%\.manystride\state\workspace.json`，兩種模擬模式分別使用同目錄下的 `mock.json` 和 `research.json` |
+| 執行中工作區的連接埠紀錄 | `%USERPROFILE%\.manystride\run\workspace.json` |
+| 送出的文件、影片副本及以檔案傳送的長訊息 | `%USERPROFILE%\.codex-manystride\attachments` |
+| [專案限定 Skills](../docs/guide.zh-TW.md#可用範圍) | `%USERPROFILE%\.manystride\project-specific-skills`，各指定專案的 `.agents\skills` 內會建立目錄交接點 |
+
+在檔案總管的網址列貼上 `%LOCALAPPDATA%\ManyStride\runtime` 即可查看。表中的 `<deps>` 和 `<build>` 是啟動器自動產生的資料夾名稱。同一個 `<deps>` 下的不同建置會共用一份套件。
+
+對話歷史由 Codex 管理，其資料目錄預設為 `%USERPROFILE%\.codex`，可用 `CODEX_HOME` 指定。若指定其他 Codex 資料目錄，專案限定 Skills 會改存於 `%CODEX_HOME%\.manystride\project-specific-skills`。工作區偏好與附件仍存放在上表的位置。
+
+編輯或封存 Skill 時，ManyStride 會視需要在 Codex 資料目錄下建立版本備份（`manystride-history`）、適用範圍紀錄（`manystride-scopes`）和封存資料夾（`manystride-archive`）。
+
+從舊版升級時，部分資料可能仍沿用 `Parallel`、`.parallel` 或 `.codex-parallel` 目錄。
+
 ## 桌面共用
 
 - **已連接桌面服務**表示 ManyStride 已完成第二個用戶端的握手。兩端可以在同一個回合接續、追加或停止工作。請只在一端回應每一筆批准。
@@ -26,7 +52,7 @@
 
 ## 環境與還原
 
-專用版本放在 `%LOCALAPPDATA%\ManyStride\node`。若自動安裝失敗，請檢查網路與資料夾權限，手動安裝[含 npm 的 Node.js LTS](https://nodejs.org/en/download/) 後重新雙擊。若曾指定 `MANYSTRIDE_NODE`，請檢查路徑或取消設定。也可移除錯誤訊息中的個人路徑與金鑰後，向 GPT 或 Codex 求助。
+若自動安裝失敗，請檢查網路與資料夾權限，手動安裝[含 npm 的 Node.js LTS](https://nodejs.org/en/download/) 後重新雙擊。若曾指定 `MANYSTRIDE_NODE`，請檢查路徑或取消設定。也可移除錯誤訊息中的個人路徑與金鑰後，向 GPT 或 Codex 求助。
 
 一般使用者無須建立設定檔。想改連接埠或指定程式位置時，請自行建立 `%USERPROFILE%\.manystride\config.json`（UTF-8）。同一帳號下的各份 ManyStride 共用這一份設定，專案資料夾裡的同名檔案不生效。下方是預設值，只需填寫要改的欄位。
 
@@ -47,11 +73,9 @@
 - `chatgptApp` 可指定桌面版的安裝資料夾，或 `Codex.exe`、`ChatGPT.exe` 的完整路徑。
 - `codexCli` 可指定 `codex.exe`，例如 `"D:\\Tools\\Codex\\codex.exe"`。JSON 裡的反斜線要寫兩次。獨立模式也接受 npm 安裝的 `codex.js` 或 `codex.mjs`。
 
-路徑請用絕對路徑。省略路徑或填 `null` 會自動偵測。等任務完成後停止舊服務，再重新啟動並開啟終端機顯示的網址。換埠後會沿用本機工作區和偏好。後台在 `%USERPROFILE%\.manystride\state` 自動建立 `workspace.json`、`mock.json` 或 `research.json`，各模式獨立存放。新網址需另行允許桌面通知。
+路徑請用絕對路徑。省略路徑或填 `null` 會自動偵測。等任務完成後停止舊服務，再重新啟動並開啟終端機顯示的網址。換埠後會沿用本機工作區和偏好。新網址需另行允許桌面通知。
 
 若要自行指定 Node.js，請將環境變數 `MANYSTRIDE_NODE` 設為執行檔的絕對路徑。若要指定已存在的 Codex 資料目錄，請使用 `CODEX_HOME`。
-
-`%LOCALAPPDATA%\ManyStride` 下的 `runtime\<相依套件版本>` 包含獨立的 node_modules，每份建置有各自的版本子目錄和 dist。cache 存放鎖、圖示與最後成功版本，logs 記錄各模式最近的啟動時間與版本。private 下的連線資料含權杖，不要分享或提交。
 
 更新前先等工作完成，關閉原本的網頁後台。安裝、適配或 Vite 建置失敗時不會覆蓋成功版本，執行 `"ManyStride-Windows.cmd" --previous` 可使用上一次成功的建置。若該版本回報不認得 `fallbackPorts`，請先從 `config.json` 暫時移除這個欄位。
 

@@ -16,6 +16,30 @@
 
 啟動後請保留終端機視窗。再次雙擊會沿用正在執行的服務。若瀏覽器沒有自動開啟，請使用終端機顯示的網址。結束時，在啟動服務的終端機按 **Control+C**。
 
+## 套件與本機資料位置
+
+啟動器會把 npm 套件裝在你複製或解壓縮的 ManyStride 資料夾內，不會變更全域 npm 套件或其他專案的相依套件。請確認你有這個資料夾的寫入權限。
+
+| 內容 | 預設位置 |
+| --- | --- |
+| npm 套件與前端建置結果 | 與 `ManyStride-macOS.command` 同一層的 `node_modules/` 和 `dist/` |
+| Node.js 與 npm（需要時才下載） | `~/Library/Application Support/ManyStride/node/` |
+| 桌面捷徑紀錄 | `~/Library/Application Support/ManyStride/shortcuts/` |
+| 選用的[啟動設定](#macos-安裝位置與連接埠) | `~/.manystride/config.json` |
+| 工作區與偏好設定 | `~/.manystride/state/workspace.json`，兩種模擬模式分別使用同目錄下的 `mock.json` 和 `research.json` |
+| 執行中工作區的連接埠紀錄 | `~/.manystride/run/workspace.json` |
+| 桌面共用連線的通訊端 | `~/.codex-manystride/desktop.sock` |
+| 送出的文件、影片副本及以檔案傳送的長訊息 | `~/.codex-manystride/attachments/` |
+| [專案限定 Skills](../docs/guide.zh-TW.md#可用範圍) | `~/.manystride/project-specific-skills/`，各指定專案的 `.agents/skills/` 內會建立連結 |
+
+在 Finder 按 **Command+Shift+G** 即可貼上資料夾路徑。`~` 代表你的家目錄。
+
+對話歷史由 Codex 管理，其資料目錄預設為 `~/.codex/`，可用 `CODEX_HOME` 指定。若指定其他 Codex 資料目錄，專案限定 Skills 會改存於 `$CODEX_HOME/.manystride/project-specific-skills/`。工作區偏好與附件仍存放在上表的位置。
+
+編輯或封存 Skill 時，ManyStride 會視需要在 Codex 資料目錄下建立版本備份（`manystride-history`）、適用範圍紀錄（`manystride-scopes`）和封存資料夾（`manystride-archive`）。
+
+從舊版升級時，部分資料可能仍沿用 `Parallel`、`.parallel` 或 `.codex-parallel` 目錄。
+
 ## 桌面捷徑
 
 在想用的那份專案裡雙擊 `ManyStride-macOS.command`，桌面上的 `ManyStride.command` 就會指向它，即使原資料夾還在也能切換。搬移資料夾後，請從新位置開啟一次。原有服務會繼續執行，直到你將它停止。
@@ -40,7 +64,7 @@
 
 ## macOS 安裝位置與連接埠
 
-專用版本放在 `~/Library/Application Support/ManyStride/node/`，不會變更全域環境。雙擊啟動時會從 `PATH`、Homebrew 與官方安裝包的常見位置、Volta 和 nvm 尋找可用的 Node.js。首次安裝套件需要 npm。
+雙擊啟動時會從 `PATH`、Homebrew 與官方安裝包的常見位置、Volta 和 nvm 尋找可用的 Node.js，不會修改 Shell 設定檔。首次安裝套件需要 npm。
 
 一般使用者無須建立設定檔。想改連接埠或指定程式位置時，請自行建立 `~/.manystride/config.json`（UTF-8）。同一帳號下的各份 ManyStride 共用這一份設定，專案資料夾裡的同名檔案不生效。下方是預設值，只需填寫要改的欄位。
 
@@ -61,6 +85,6 @@
 - `chatgptApp` 可指定完整路徑，例如 `"/Users/alex/Apps/ChatGPT.app"`。預設會搜尋系統和使用者的「應用程式」資料夾，再查詢 macOS 登記的位置。
 - `codexCli` 可指定獨立模式的 Codex 執行檔。預設先找 `PATH` 裡的 `codex`，再找 ChatGPT 內附的版本。
 
-路徑請用絕對路徑。省略路徑或填 `null` 會自動偵測。等任務完成後停止舊服務，再重新啟動並開啟終端機顯示的網址。換埠後會沿用本機工作區和偏好。後台在 `~/.manystride/state` 自動建立 `workspace.json`、`mock.json` 或 `research.json`，各模式獨立存放。新網址需另行允許桌面通知。
+路徑請用絕對路徑。省略路徑或填 `null` 會自動偵測。等任務完成後停止舊服務，再重新啟動並開啟終端機顯示的網址。換埠後會沿用本機工作區和偏好。新網址需另行允許桌面通知。
 
 若要自行指定 Node.js，請將環境變數 `MANYSTRIDE_NODE` 設為執行檔的絕對路徑。若要指定已存在的 Codex 資料目錄，請使用 `CODEX_HOME`。

@@ -17,6 +17,32 @@ The workspace opens in your browser. If it doesn’t, use the URL printed in the
 
 Double-click `ManyStride-Windows.cmd` in the copy you want to use. The desktop shortcut `ManyStride.lnk` follows that copy even if the previous folder still exists. After moving the folder, open the launcher in its new location once. The launcher uses the Windows desktop location, including OneDrive redirection, and preserves unrelated items. Mock mode leaves the shortcut alone. An existing server keeps running until you stop it.
 
+## Where ManyStride stores files
+
+The Windows launcher installs npm packages and builds the web app under `%LOCALAPPDATA%\ManyStride`. It leaves the downloaded source folder, global npm packages and other projects’ dependencies unchanged.
+
+| What | Default location |
+| --- | --- |
+| npm packages | `%LOCALAPPDATA%\ManyStride\runtime\<deps>\node_modules` |
+| Built web app | `%LOCALAPPDATA%\ManyStride\runtime\<deps>\<build>\dist` |
+| Node.js and npm, if downloaded | `%LOCALAPPDATA%\ManyStride\node` |
+| Locks, icons and last successful build record | `%LOCALAPPDATA%\ManyStride\cache` |
+| Recent startup information | `%LOCALAPPDATA%\ManyStride\logs` |
+| Desktop connection token | `%LOCALAPPDATA%\ManyStride\private\desktop.json` **Keep the entire `private` folder confidential.** |
+| Optional [startup settings](#runtime-and-recovery) | `%USERPROFILE%\.manystride\config.json` |
+| Workspace and preferences | `%USERPROFILE%\.manystride\state\workspace.json` (mock modes use `mock.json` and `research.json`) |
+| Running workspace port | `%USERPROFILE%\.manystride\run\workspace.json` |
+| Copies of documents, videos and long messages sent as files | `%USERPROFILE%\.codex-manystride\attachments` |
+| [Project-specific Skills](../docs/guide.md#storage-and-editing) | `%USERPROFILE%\.manystride\project-specific-skills` with junctions in each selected project’s `.agents\skills` |
+
+Paste `%LOCALAPPDATA%\ManyStride\runtime` into File Explorer’s address bar. The launcher generates the folder names shown as `<deps>` and `<build>`. Builds under the same `<deps>` folder share one copy of the packages.
+
+Codex manages conversation history separately. Its default data folder is `%USERPROFILE%\.codex`, unless you set `CODEX_HOME`. With a custom Codex data folder, ManyStride stores project-specific Skills in `%CODEX_HOME%\.manystride\project-specific-skills`. Workspace preferences and attachments still use the locations above.
+
+When you edit or archive Skills, check the Codex data folder for backups (`manystride-history`), scope records (`manystride-scopes`) and archived Skills (`manystride-archive`).
+
+Older installations may still use `Parallel`, `.parallel` or `.codex-parallel` folders.
+
 <a id="桌面共用"></a>
 
 ## Desktop sharing
@@ -33,7 +59,7 @@ Use a project folder on a local drive, such as `D:\Research\Model Tests`. ManySt
 
 ## Runtime and recovery
 
-The private Node.js runtime lives in `%LOCALAPPDATA%\ManyStride\node`. If setup fails, check your connection and folder permissions. Install [Node.js LTS with npm](https://nodejs.org/en/download/) manually, then reopen the launcher. If you set `MANYSTRIDE_NODE`, check its path or unset it. You can ask ChatGPT or Codex for help after removing personal paths and secrets from the error message.
+If setup fails, check your connection and folder permissions. Install [Node.js LTS with npm](https://nodejs.org/en/download/) manually, then reopen the launcher. If you set `MANYSTRIDE_NODE`, check its path or unset it. You can ask ChatGPT or Codex for help after removing personal paths and secrets from the error message.
 
 No configuration file is required. To change ports or executable paths, create `%USERPROFILE%\.manystride\config.json` as UTF-8. All copies of ManyStride under your account share this file. ManyStride ignores settings files in project folders. These are the defaults. Include only the fields you want to change.
 
@@ -54,11 +80,9 @@ No configuration file is required. To change ports or executable paths, create `
 - `chatgptApp` accepts the desktop installation folder or the full path to `Codex.exe` or `ChatGPT.exe`.
 - `codexCli` accepts a path to `codex.exe` such as `"D:\\Tools\\Codex\\codex.exe"`. Double the backslashes in JSON. Standalone mode also accepts the npm installation's `codex.js` or `codex.mjs`.
 
-Use absolute paths. Omit a path or set it to `null` for automatic discovery. Finish active tasks, stop the old server, restart ManyStride and open the URL it prints. Changing ports keeps your workspace and preferences. ManyStride saves them under `%USERPROFILE%\.manystride\state` in `workspace.json`, `mock.json` or `research.json`, depending on the mode. Allow desktop notifications at the new address if needed.
+Use absolute paths. Omit a path or set it to `null` for automatic discovery. Finish active tasks, stop the old server, restart ManyStride and open the URL it prints. Changing ports keeps your workspace and preferences. Allow desktop notifications at the new address if needed.
 
 To override Node.js discovery, set `MANYSTRIDE_NODE` to the absolute path of the executable. Use `CODEX_HOME` to select an existing Codex data directory.
-
-ManyStride keeps dependencies and versioned builds under `%LOCALAPPDATA%\ManyStride\runtime`. The `cache` directory holds locks, icons, and the last successful version. The `logs` directory records recent startup information. **Keep the `private` directory confidential.** It contains connection tokens.
 
 Before updating, let tasks finish and stop the web server. If installation, adaptation, or bundling fails, run `"ManyStride-Windows.cmd" --previous` to use the last successful build. If that build reports `fallbackPorts` as an unknown setting, temporarily remove that field from `config.json`.
 
