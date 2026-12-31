@@ -6,7 +6,7 @@ See what Codex is working on, respond to approval requests, and pick up finished
 
 **English** · [繁體中文](README.zh-TW.md)
 
-**Demo (1:06)** · Turn on sound to hear the alerts for pending requests and completed tasks.
+**Demo (1:06)** · Turn on sound to hear notifications for pending requests and completed tasks.
 
 https://github.com/user-attachments/assets/82e504e8-9f70-4dec-8e79-bfd7fbc99794
 
