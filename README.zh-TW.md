@@ -33,7 +33,7 @@ https://github.com/user-attachments/assets/82e504e8-9f70-4dec-8e79-bfd7fbc99794
 
 已經有 Codex 對話？點「Choose projects（選擇專案）」將既有專案加入工作區。
 
-首次啟動請連上網路。ManyStride 會自動準備 Node.js 並安裝所需套件，不會修改您原有的 Node.js 安裝或系統 PATH。
+首次啟動請連上網路。ManyStride 會自動準備 Node.js，並將所需套件安裝在自己的資料夾內。這不會變更原有的 Node.js、系統 PATH、全域 npm 套件或其他專案的相依套件。
 
 - **macOS** 可登入內含 Codex 的相容 ChatGPT 桌面版，或使用 Codex CLI 執行 `codex login`。
 - **Windows x64** 請安裝原生 Codex CLI 並執行 `codex login`。Windows 版為實驗版本，尚未經過實機測試。

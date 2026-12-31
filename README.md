@@ -33,7 +33,7 @@ ManyStride creates a **desktop shortcut** on first launch. Next time, double-cli
 
 Already have Codex conversations? Click **Choose projects** to add existing projects to your workspace.
 
-The first launch needs an internet connection. ManyStride automatically sets up Node.js and installs dependencies without modifying your existing Node.js installation or system PATH.
+The first launch needs an internet connection. ManyStride automatically sets up Node.js and installs dependencies in its own folder. It leaves your existing Node.js installation, system PATH, global npm packages, and other projects’ dependencies unchanged.
 
 - **macOS** — Sign in to a compatible ChatGPT desktop app with Codex, or run `codex login` in Codex CLI.
 - **Windows x64** — Install the native Codex CLI and run `codex login`. This version is experimental and untested on Windows hardware.
