@@ -2,7 +2,7 @@
 
 **Run Codex tasks across multiple projects in parallel, all in one browser.**
 
-See what Codex is working on, respond to approval requests, and pick up finished work without switching windows.
+Monitor tasks on one screen, manage all approvals in one place, and get notified when tasks finish or require your input.
 
 **English** · [繁體中文](README.zh-TW.md)
 
