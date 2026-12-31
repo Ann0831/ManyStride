@@ -17,6 +17,8 @@ const guides = [
   "windows/README.md",
   "windows/README.zh-TW.md",
   "scripts/mock/USAGE.md",
+  "docs/guide.md",
+  "docs/guide.zh-TW.md",
   "docs/parallel-features.zh-TW.md",
 ];
 

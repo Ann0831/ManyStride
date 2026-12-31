@@ -37,6 +37,8 @@ function fixture(t) {
     "windows/README.md",
     "windows/README.zh-TW.md",
     "scripts/mock/USAGE.md",
+    "docs/guide.md",
+    "docs/guide.zh-TW.md",
     "docs/parallel-features.zh-TW.md",
   ])
     fs.copyFileSync(join(root, file), join(dir, file));
@@ -122,7 +124,13 @@ test("changing just brand.json updates the launchers and guides, including a sec
   const mockGuide = fs.readFileSync(join(dir, "scripts/mock/USAGE.md"), "utf8");
   assert.ok(mockGuide.includes("研究 Studio Plus-Mock-macOS.command"));
   assert.ok(mockGuide.includes("研究 Studio Plus-Mock-Windows.cmd"));
-  assert.ok(readme.includes("%LOCALAPPDATA%\\ManyStride"));
+  for (const file of ["docs/guide.md", "docs/guide.zh-TW.md"]) {
+    const guide = fs.readFileSync(join(dir, file), "utf8");
+    assert.ok(guide.startsWith("# 研究 Studio Plus "));
+    assert.ok(guide.includes("研究 Studio Plus-macOS.command"));
+    assert.ok(guide.includes("研究 Studio Plus-Windows.cmd"));
+    assert.ok(guide.includes("%LOCALAPPDATA%\\ManyStride"));
+  }
   const demo = /^https:\/\/github\.com\/user-attachments\/assets\/[\da-f-]+$/gm;
   const original = fs.readFileSync(join(root, "README.md"), "utf8").match(demo);
   assert.equal(original?.length, 1);
